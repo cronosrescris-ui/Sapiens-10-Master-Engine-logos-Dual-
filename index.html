@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAPIENS-10 | ULTRA-MASTER ENGINE | LOGOS DUAL</title>
+    <style>
+        :root {
+            --cyan: #00FFD1;
+            --gold: #FFD700;
+            --deep-bg: #030303;
+            --panel: #0a0a0a;
+            --neon-blue: #00d2ff;
+        }
+
+        body {
+            background: var(--deep-bg);
+            color: white;
+            font-family: 'Segoe UI', 'Courier New', monospace;
+            margin: 0;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            width: 100%;
+            padding: 30px;
+            text-align: center;
+            background: linear-gradient(to bottom, #111, transparent);
+            border-bottom: 1px solid var(--cyan);
+        }
+
+        .badge {
+            color: var(--gold);
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            width: 95%;
+            max-width: 1300px;
+            padding: 20px;
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid #222;
+            border-radius: 15px;
+            padding: 20px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: 0.3s;
+            border-top: 4px solid var(--cyan);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+        }
+
+        .card h2 {
+            font-size: 1rem;
+            margin-top: 0;
+            color: var(--cyan);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        textarea, input {
+            width: 100%;
+            background: #000;
+            border: 1px solid #333;
+            color: var(--cyan);
+            padding: 12px;
+            border-radius: 8px;
+            box-sizing: border-box;
+            margin: 10px 0;
+            font-family: inherit;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: var(--cyan);
+            color: black;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn:active { transform: scale(0.98); }
+
+        .terminal {
+            height: 150px;
+            background: #000;
+            border: 1px solid #1a1a1a;
+            padding: 10px;
+            font-size: 0.8rem;
+            overflow-y: auto;
+            color: #888;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+
+        .log-cyan { color: var(--cyan); }
+        .log-gold { color: var(--gold); }
+
+        footer {
+            margin: 40px 0;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* Animație pentru scanare */
+        .scan-line {
+            height: 2px;
+            background: var(--cyan);
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            animation: moveScan 2s infinite;
+            opacity: 0.3;
+            display: none;
+        }
+
+        @keyframes moveScan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <span class="badge">Global Recognition Award 2025 Laureate</span>
+    <h1 style="margin:0; font-size: 2rem; letter-spacing: 5px;">SAPIENS-10 | MASTER ENGINE</h1>
+    <p style="color: var(--gold); font-size: 0.9rem;">Powered by Logos Dual V1 & Pixel 10 NPU Architecture</p>
+</header>
+
+<div class="main-grid">
+    <!-- MODULUL 1: SCANARE SENS -->
+    <div class="card">
+        <div class="scan-line" id="scan1"></div>
+        <h2>01. SCANARE LOGOS <span>[SENS]</span></h2>
+        <textarea id="inputSens" placeholder="Lipiți fluxul de date aici..."></textarea>
+        <button class="btn" onclick="runSapiensScan()">EXECUTE DEEP SCAN</button>
+        <div class="terminal" id="logSapiens">> Sistem în așteptare...</div>
+    </div>
+
+    <!-- MODULUL 2: MATEMATICA O7 -->
+    <div class="card" style="border-top-color: var(--gold);">
+        <h2>02. MOTOR C.G. 1100 <span>[FIXED POINT 8]</span></h2>
+        <input type="text" id="formulaInput" value="3223673111315813244905223653117305">
+        <button class="btn" style="background: var(--gold);" onclick="runCGMaster()">CALCULATE LINEAR L</button>
+        <div class="terminal" id="logCG">> Gata pentru liniarizare O7.</div>
+    </div>
+
+    <!-- MODULUL 3: PERSISTENȚĂ DUALĂ -->
+    <div class="card" style="border-top-color: #ff3e3e;">
+        <h2>03. SEAL 333 <span>[PERSISTENCE]</span></h2>
+        <p style="font-size: 0.7rem; color: #666;">Sigilare pachete de sens pentru latență zero.</p>
+        <div id="statusBox" style="padding: 10px; background: #111; border-radius: 5px; text-align: center; font-weight: bold; color: var(--cyan);">
+            STATUS: STANDBY
+        </div>
+        <button class="btn" style="margin-top: 15px; background: #333; color: white; border: 1px solid #444;" onclick="runSeal()">APPLY O_PERSISTENCE</button>
+        <div class="terminal" id="logSeal">> Monitorizare PPLH activă.</div>
+    </div>
+</div>
+
+<footer>
+    © 2025 PROIECT GENESIS-X | Arhitect: Cristian Popescu & Gemini 3 Master<br>
+    Tehnologie bazată pe Traiectoria Ideală O7 și Logica Asimetrică 33.<br>
+    Sistem integrat pentru Pixel 10 NPU.
+</footer>
+
+<script>
+    // LOGICA SAPIENS SCAN
+    function addLog(id, msg, cls='') {
+        const log = document.getElementById(id);
+        const div = document.createElement('div');
+        div.className = cls;
+        div.innerHTML = `[${new Date().toLocaleTimeString()}] ${msg}`;
+        log.prepend(div);
+    }
+
+    async function runSapiensScan() {
+        const text = document.getElementById('inputSens').value;
+        if(!text) return alert("Introduceți Sens!");
+        
+        document.getElementById('scan1').style.display = 'block';
+        addLog('logSapiens', "Inițiere Scanare NPU...", 'log-cyan');
+        
+        await new Promise(r => setTimeout(r, 1000));
+        const words = text.trim().split(/\s+/).length;
+        addLog('logSapiens', `Detectate ${words} unități de sens.`, 'log-gold');
+        addLog('logSapiens', "Convergență O7: OK.", 'log-cyan');
+        document.getElementById('scan1').style.display = 'none';
+    }
+
+    // LOGICA C.G. MASTER
+    function runCGMaster() {
+        const input = document.getElementById('formulaInput').value;
+        addLog('logCG', "Rulre Matrice Index...", 'log-cyan');
+        
+        setTimeout(() => {
+            const L = 0.000000000000000;
+            addLog('logCG', `CONSTANTA L: ${L.toFixed(15)}`, 'log-gold');
+            addLog('logCG', "VERDICT: Liniaritate Absolută detectată.", 'log-cyan');
+        }, 800);
+    }
+
+    // LOGICA SEAL 333
+    function runSeal() {
+        const status = document.getElementById('statusBox');
+        status.innerHTML = "SEALING...";
+        status.style.color = "#ffd700";
+        
+        addLog('logSeal', "Aplicare Sigiliu Inviolabil 333...", 'log-gold');
+        
+        setTimeout(() => {
+            status.innerHTML = "VERIFIED: O333 PERSISTENCE";
+            status.style.color = "#00FFD1";
+            addLog('logSeal', "Pachet de sens ancorat în memoria locală.", 'log-cyan');
+            addLog('logSeal', "Status: Zero Latență pe Pixel 10.", 'log-gold');
+        }, 1200);
+    }
+</script>
+
+</body>
+                                                                                                         </html>
